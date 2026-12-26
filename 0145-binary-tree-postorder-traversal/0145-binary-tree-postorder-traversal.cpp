@@ -12,18 +12,18 @@
 class Solution {
 public:
     vector<int> postorderTraversal(TreeNode* root) {
+         vector<int> v;
         if(root==nullptr)
-        return {};
+        return v;
 
-     vector<int> ans=postorderTraversal(root->left);
+        vector<int> left=postorderTraversal(root->left);
+        vector<int> right=postorderTraversal(root->right);
 
-       vector<int> ans2=postorderTraversal(root->right);
-
-       for(auto value: ans2){
-        ans.push_back(value);
-       }
-         ans.push_back(root->val);
-         return ans;
         
+        v.insert(v.end(),left.begin(),left.end());
+        v.insert(v.end(),right.begin(),right.end());
+        v.push_back(root->val);
+
+        return v;
     }
 };
